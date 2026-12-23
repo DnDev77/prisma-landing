@@ -50,7 +50,7 @@
       <h1>Prisma Shell</h1>
       <p class="lede">Um shell para o Windows 10. Troca a barra de tarefas por um Dock, põe uma Ilha no topo da tela, abre a busca na tecla Windows e mostra o que seus agentes de IA estão fazendo.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="https://github.com/DnDev77/prisma-shell/releases/latest">Baixar para Windows <small>v1.1.0 · 11 MB</small></a>
+        <a class="btn btn-primary" href="https://github.com/DnDev77/prisma-shell/releases/latest">Baixar para Windows <small>v1.2.0 · 11 MB</small></a>
         <a class="btn btn-ghost" href="https://github.com/DnDev77/prisma-shell">Código no GitHub</a>
       </div>
       <p class="meta">Grátis · Código aberto (MIT) · Windows 10 1809 ou mais novo, 64 bits · Desfaz tudo ao desinstalar</p>
@@ -67,9 +67,12 @@
         <h2>Dock</h2>
         <p>Fica no lugar da barra de tarefas. Apps fixados, janelas abertas e widgets no mesmo lugar.</p>
         <ul>
-          <li>Ícones crescem sob o cursor. Dá para ocultar e mostrar ao encostar na borda.</li>
+          <li>Fica escondido e sobe por cima das janelas quando o mouse passa embaixo. Não ocupa espaço da tela.</li>
+          <li>Ícones crescem sob o cursor.</li>
+          <li>Em vários monitores: um Dock em cada, só no principal ou seguindo o mouse.</li>
           <li>Some sozinho quando um vídeo ou jogo está em tela cheia.</li>
           <li>Widget de volume com mixer por app.</li>
+          <li>Seis estilos: vidro, compacto, flutuante, sólido, vidro claro e destaque.</li>
           <li>Clique com o botão direito para personalizar.</li>
         </ul>
       </div>
@@ -88,7 +91,9 @@
           <li><b>Início:</b> o que está tocando, a data e atalhos para Modo Dev, Terminal e Jogo.</li>
           <li><b>Copiados:</b> histórico do que você copiou, com itens fixados.</li>
           <li><b>Comandos longos:</b> avisa quando um comando do PowerShell termina e quanto tempo levou.</li>
+          <li><b>Atividades:</b> volume, cronômetro, downloads e eventos aparecem ao vivo.</li>
         </ul>
+        <p>Tem estilos e tamanhos diferentes e pode abrir ao passar o mouse ou ao clicar.</p>
       </div>
       <div class="stack">
         <figure class="shot"><img src="screens/island.webp" width="640" height="200" loading="lazy" alt="Ilha aberta na aba Início, com o player de música, a data e os botões Modo Dev, Terminal, Jogo e Hoje."></figure>
@@ -227,6 +232,7 @@
             <li>Abra. Se o SmartScreen avisar, clique em Mais informações e Executar assim mesmo. O EXE ainda não é assinado.</li>
             <li>Escolha os pacotes e clique em Instalar. O Windows pede permissão de administrador uma vez.</li>
           </ol>
+          <p>Depois disso, o Prisma se atualiza sozinho. Quem tem uma versão anterior à 1.2.0 precisa rodar o instalador de novo uma vez.</p>
           <h3>Pacotes</h3>
           <dl class="pk">
             <div><dt>Prisma Shell</dt><dd>Dock, busca, Ilha, Home, widgets e Hub. Sempre instalado.</dd></div>
@@ -252,7 +258,8 @@
         <div><dt>O que preciso?</dt><dd>Windows 10 versão 1809 ou mais novo, 64 bits, com .NET Framework 4.8, que já vem pelo Windows Update. No Windows 11 funciona, mas ainda é experimental.</dd></div>
         <div><dt>Preciso ter alguma IA instalada?</dt><dd>Não. A busca e a Ilha funcionam sem IA. Sem uma CLI de IA no PC, as perguntas abrem no ChatGPT, no Claude ou no Perplexity.</dd></div>
         <div><dt>O que muda nos meus arquivos de IA?</dt><dd>Para a Ilha acompanhar os agentes, o Prisma adiciona ganchos no <code>~/.claude/settings.json</code> e no <code>~/.codex/config.toml</code>, e uma linha no perfil do PowerShell. Dá para desligar em Personalizar, Ajustes. Tudo sai ao desinstalar. As outras CLIs só são detectadas pelo processo.</dd></div>
-        <div><dt>Manda algum dado para fora?</dt><dd>Não há servidor do Prisma. As perguntas vão para a CLI que você escolheu, com a sua conta. O widget Clima manda só o nome da cidade para o Open-Meteo.</dd></div>
+        <div><dt>Manda algum dado para fora?</dt><dd>Não há servidor do Prisma. As perguntas vão para a CLI que você escolheu, com a sua conta. O widget Clima manda só o nome da cidade para o Open-Meteo, e a busca por atualização só consulta as Releases do GitHub.</dd></div>
+        <div><dt>Como funcionam as atualizações?</dt><dd>Ao iniciar e a cada 6 horas, o Prisma consulta as Releases do GitHub. Se houver versão nova, baixa em segundo plano, avisa na Ilha e atualiza com um clique ou quando o PC fica parado. Dá para desligar em Personalizar, Janelas e sistema.</dd></div>
         <div><dt>Quanto custa?</dt><dd>Nada. O código está no GitHub sob a licença MIT. Compila com o .NET 4.8 do próprio Windows, sem Visual Studio.</dd></div>
       </dl>
     </div>
@@ -260,7 +267,7 @@
 
   <section class="final">
     <div class="wrap">
-      <a class="btn btn-primary" href="https://github.com/DnDev77/prisma-shell/releases/latest">Baixar o Prisma Shell <small>v1.1.0 · grátis</small></a>
+      <a class="btn btn-primary" href="https://github.com/DnDev77/prisma-shell/releases/latest">Baixar o Prisma Shell <small>v1.2.0 · grátis</small></a>
       <a class="btn btn-ghost" href="https://github.com/DnDev77/prisma-shell/issues">Sugerir ou reportar um problema</a>
     </div>
   </section>
