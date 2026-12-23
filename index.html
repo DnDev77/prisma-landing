@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prisma Shell, um shell novo para o Windows 10</title>
-<meta name="description" content="Shell gratuito e de código aberto para o Windows 10, feito para quem programa e joga. Dock, busca no centro da tela, uma Ilha que acompanha seus agentes de IA e uma Home que é sua.">
+<title>Prisma Shell: Dock, Ilha e busca com IA para o Windows 10</title>
+<meta name="description" content="Shell gratuito e de código aberto para o Windows 10. Troca a barra de tarefas por um Dock, põe uma Ilha no topo da tela, abre a busca na tecla Windows e mostra o que seus agentes de IA estão fazendo.">
 <meta name="theme-color" content="#09080C">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="img/prisma-logo.svg" type="image/svg+xml">
@@ -12,8 +12,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Prisma Shell">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Prisma Shell, para quem programa e joga">
-<meta property="og:description" content="Um shell novo para o Windows 10. Dock, busca no centro, uma Ilha com seus agentes de IA e a cor que você quiser. Grátis e de código aberto.">
+<meta property="og:title" content="Prisma Shell para o Windows 10">
+<meta property="og:description" content="Dock, Ilha no topo da tela, busca com IA e Home. Grátis e de código aberto.">
 <meta property="og:url" content="https://dndev77.github.io/prisma-landing/">
 <meta property="og:image" content="https://dndev77.github.io/prisma-landing/screens/home.jpg">
 <meta property="og:image:width" content="1600">
@@ -21,608 +21,256 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://dndev77.github.io/prisma-landing/screens/home.jpg">
 <link rel="preload" href="fonts/InterDisplay-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="fonts/InterDisplay-ExtraLight.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="img/wall.jpg" as="image">
+<link rel="preload" href="screens/home.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.className="js";try{var a=localStorage.getItem("prisma-accent");if(a&&/^[0-9A-F]{6}$/i.test(a)){var n=parseInt(a,16),r=n>>16,g=n>>8&255,b=n&255,m=function(t,k){return"rgb("+Math.round(r+(t-r)*k)+","+Math.round(g+(t-g)*k)+","+Math.round(b+(t-b)*k)+")"},s=document.documentElement.style;s.setProperty("--accent","#"+a);s.setProperty("--accent-light",m(255,.22));s.setProperty("--accent-soft",m(255,.45));s.setProperty("--accent-deep",m(0,.53))}}catch(e){}</script>
-<script defer src="sound.js"></script>
 <script defer src="app.js"></script>
 </head>
-<body class="booting">
+<body>
 
-<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="mk-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27242F"/><stop offset="1" stop-color="#0B0A0F"/></linearGradient>
-    <linearGradient id="mk-left" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A556B"/><stop offset="1" stop-color="#1C1A24"/></linearGradient>
-    <linearGradient id="mk-right" x1="1" y1="0" x2="0" y2="1"><stop offset="0" class="mk-s1"/><stop offset="0.45" class="mk-s2"/><stop offset="1" class="mk-s3"/></linearGradient>
-    <linearGradient id="mk-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C4BDD6"/></linearGradient>
-  </defs>
-  <symbol id="i-mark" viewBox="0 0 100 100">
-    <rect width="100" height="100" rx="23" fill="url(#mk-bg)"/>
-    <path d="M27.5,40 L50,53 L50,79 L27.5,66 Z" fill="url(#mk-left)"/>
-    <path d="M72.5,40 L72.5,66 L50,79 L50,53 Z" fill="url(#mk-right)"/>
-    <path d="M50,27 L72.5,40 L50,53 L27.5,40 Z" fill="url(#mk-top)"/>
-    <path d="M27.5,40 L50,53 L72.5,40" fill="none" stroke="#FFF" stroke-opacity=".9" stroke-width="1.1" stroke-linejoin="round"/>
-    <rect x=".6" y=".6" width="98.8" height="98.8" rx="22.4" fill="none" stroke="#FFF" stroke-opacity=".14" stroke-width="1.2"/>
-  </symbol>
-  <symbol id="i-cube" viewBox="0 0 100 100">
-    <path d="M27.5,40 L50,53 L50,79 L27.5,66 Z" fill="url(#mk-left)"/>
-    <path d="M72.5,40 L72.5,66 L50,79 L50,53 Z" fill="url(#mk-right)"/>
-    <path d="M50,27 L72.5,40 L50,53 L27.5,40 Z" fill="url(#mk-top)"/>
-  </symbol>
-    <symbol id="i-power" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v8"/><path d="M6.6 7a7.6 7.6 0 1 0 10.8 0"/></symbol>
-    <symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.4L12 5.6v12.8l-4.6-3.9H4z"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6"/><path d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/></symbol>
-    <symbol id="i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.4L12 5.6v12.8l-4.6-3.9H4z"/><path d="M16 9.6l4.8 4.8M20.8 9.6L16 14.4"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8.5 7H17v8.5"/></symbol>
-    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6.5 13.5L12 19l5.5-5.5"/></symbol>
-    <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.2h7a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.4 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.4-3.5-8.5s1-6 3.5-8.5z"/></symbol>
-    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7L4 12l4.5 5M15.5 7L20 12l-4.5 5M13.4 5.5l-2.8 13"/></symbol>
-    <symbol id="i-term" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M7.5 10l2.5 2-2.5 2M12.5 15h4"/></symbol>
-    <symbol id="i-pad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a4 4 0 0 1 4 4.2l-.4 3.2a2.4 2.4 0 0 1-4.2 1.2L14.8 15H9.2l-1.6 1.6a2.4 2.4 0 0 1-4.2-1.2L3 12.2A4 4 0 0 1 7 8z"/><path d="M8 10.5v3M6.5 12h3M15.5 11.5h.01M17.5 13h.01"/></symbol>
-    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5h14A1.5 1.5 0 0 1 20.5 7v8a1.5 1.5 0 0 1-1.5 1.5h-7l-4.5 3.5v-3.5H5A1.5 1.5 0 0 1 3.5 15V7A1.5 1.5 0 0 1 5 5.5z"/></symbol>
-    <symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5V6l10-2v11.5"/><circle cx="6.8" cy="17.5" r="2.3"/><circle cx="16.8" cy="15.5" r="2.3"/></symbol>
-    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.4M12 18.1v2.4M3.5 12h2.4M18.1 12h2.4M6 6l1.7 1.7M16.3 16.3L18 18M6 18l1.7-1.7M16.3 7.7L18 6"/></symbol>
-    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 4.5h4M7 7l.8 11.2a1.5 1.5 0 0 0 1.5 1.3h5.4a1.5 1.5 0 0 0 1.5-1.3L17 7"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="11.5" height="11.5" rx="2"/><path d="M15.5 8V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
-    <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.5v13M15.5 5.5v13"/></symbol>
-    <symbol id="i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l8 6-8 6zM17.5 6v12"/></symbol>
-    <symbol id="i-prev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6l-8 6 8 6zM6.5 6v12"/></symbol>
-    <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></symbol>
-    <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></symbol>
-    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.1 9.1 4.7 4.7 0 0 0 7 18.5z"/></symbol>
-    <symbol id="i-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/></symbol>
-    <symbol id="i-branch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="6" r="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="8" r="2"/><path d="M7 8v8M17 10c0 4-10 2-10 6"/></symbol>
-    <symbol id="i-net" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v15M4.5 15.5L8 19l3.5-3.5M16 20V5M12.5 8.5L16 5l3.5 3.5"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
-    <symbol id="i-timer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5M10 3h4"/></symbol>
-    <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 20.5V4M5.5 4.5h11l-2 3.7 2 3.8h-11"/></symbol>
-    <symbol id="i-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19.5h4L19.5 9a2.1 2.1 0 0 0-3-3L6 16.5z"/></symbol>
-    <symbol id="i-disk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="17" height="10" rx="2.5"/><path d="M7 12h.01M10.5 12h6.5"/></symbol>
-    <symbol id="i-prompt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5l4.5 4.5L5 16.5M11.5 17h7.5"/></symbol>
-    <symbol id="i-dice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4.5" width="15" height="15" rx="3.2"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01" stroke-width="2.6"/></symbol>
-    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5L12 4.5l7.5 6V19a1 1 0 0 1-1 1h-4v-5.5h-5V20h-4a1 1 0 0 1-1-1z"/></symbol>
-    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 12s3.4-6.5 9.2-6.5 9.2 6.5 9.2 6.5-3.4 6.5-9.2 6.5S2.8 12 2.8 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
-  <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
-</svg>
-
-<!-- Ligar: só na primeira visita -->
-<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
-  <div class="gate-inner">
-    <svg class="gate-cube" viewBox="0 0 100 100" aria-hidden="true">
-      <path class="gf gf-l" d="M27.5,40 L50,53 L50,79 L27.5,66 Z" fill="url(#mk-left)"/>
-      <path class="gf gf-r" d="M72.5,40 L72.5,66 L50,79 L50,53 Z" fill="url(#mk-right)"/>
-      <path class="gf gf-t" d="M50,27 L72.5,40 L50,53 L27.5,40 Z" fill="url(#mk-top)"/>
-      <path class="gf-edge" d="M27.5,40 L50,53 L72.5,40" fill="none" stroke="#FFF" stroke-width="1" stroke-linejoin="round"/>
-    </svg>
-    <p class="gate-title" id="gate-title">Prisma Shell</p>
-    <button class="power" id="power" type="button" aria-label="Ligar, com som">
-      <svg aria-hidden="true"><use href="#i-power"/></svg>
-    </button>
-    <p class="gate-hint">Ligar. Tem som, vale usar fone.</p>
-    <button class="gate-skip" id="gate-skip" type="button">Entrar sem som</button>
-  </div>
-</div>
-
-<header class="top" id="top">
-  <div class="top-row">
-    <a class="brand" href="#topo" aria-label="Prisma Shell, início">
-      <svg class="brand-mark" aria-hidden="true"><use href="#i-mark"/></svg>
-      <span>Prisma Shell</span>
-    </a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#topo"><img src="img/prisma-logo.svg" width="28" height="28" alt=""><span>Prisma Shell</span></a>
     <nav class="top-nav" aria-label="Seções">
-      <a href="#desktop">Desktop</a>
+      <a href="#dock">Dock</a>
+      <a href="#ilha">Ilha</a>
+      <a href="#busca">Busca</a>
       <a href="#agentes">Agentes</a>
-      <a href="#cor">Cor</a>
       <a href="#widgets">Widgets</a>
       <a href="#jogo">Jogo</a>
       <a href="#instalar">Instalar</a>
     </nav>
-    <div class="top-actions">
-      <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Som da página" title="Som (M)">
-        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <svg class="snd-off" aria-hidden="true"><use href="#i-mute"/></svg>
-      </button>
-      <a class="top-link" href="https://github.com/DnDev77/prisma-shell" aria-label="Código no GitHub">
-        <svg aria-hidden="true"><use href="#i-github"/></svg>
-      </a>
-      <a class="btn btn-primary btn-sm" href="https://github.com/DnDev77/prisma-shell/releases/latest">Baixar</a>
-    </div>
+    <a class="btn btn-primary btn-sm" href="https://github.com/DnDev77/prisma-shell/releases/latest">Baixar</a>
   </div>
-  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
 </header>
 
-<main id="conteudo">
+<main>
 
-  <!-- Topo -->
-  <section class="hero" id="topo" aria-labelledby="hero-title">
-    <div class="wrap hero-copy">
-      <p class="eyebrow" data-reveal>Shell gratuito e de código aberto para o Windows 10</p>
-      <h1 class="hero-title" id="hero-title">
-        <span class="ln"><span>Para quem programa</span></span>
-        <span class="ln tone"><span>e joga.</span></span>
-      </h1>
-      <div class="hero-row" data-reveal style="--d:.15s">
-        <p class="lede">Dock no lugar da barra de tarefas, busca no centro da tela, uma Ilha que acompanha seus agentes de IA e uma Home que é sua. Na cor que você quiser. Desfaz tudo ao desinstalar.</p>
-        <div class="actions">
-          <a class="btn btn-primary btn-lg" href="https://github.com/DnDev77/prisma-shell/releases/latest" data-magnet>
-            <svg aria-hidden="true"><use href="#i-download"/></svg>
-            <span>Baixar para Windows<small>v1.1.0 · 11 MB · Windows 10, 64 bits</small></span>
-          </a>
-          <a class="btn btn-ghost btn-lg" href="https://github.com/DnDev77/prisma-shell">
-            <svg aria-hidden="true"><use href="#i-github"/></svg>
-            <span>Código no GitHub<small>MIT, sem servidor</small></span>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="stage3d" id="desktop">
-      <div class="screen" id="screen">
-        <div class="desk" id="desk">
-          <div class="wall" aria-hidden="true"></div>
-          <div class="veil" aria-hidden="true"></div>
-          <div class="d-wm" id="d-wm" aria-hidden="true">segunda</div>
-
-          <!-- Ilha -->
-          <div class="island" id="island" data-mode="idle" role="button" tabindex="0" aria-label="Ilha. Clique para abrir.">
-            <div class="layer l-idle"><svg class="is-cube"><use href="#i-cube"/></svg></div>
-            <div class="layer l-live">
-              <span class="art" aria-hidden="true"></span>
-              <span class="live-t"><b>Noite em Kyoto</b><em>Lo-fi para codar</em></span>
-              <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            </div>
-            <div class="layer l-agent">
-              <span class="spin" aria-hidden="true"></span>
-              <span class="ag-t"><b data-ag="name">Claude Code · orbit-api</b></span>
-              <em data-ag="detail">trabalhando…</em>
-            </div>
-            <div class="layer l-toast">
-              <span class="t-ic" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
-              <span class="t-tx"><b data-t="title">Build terminou</b><em data-t="sub">npm run build · 1 min 34 s</em></span>
-              <span class="t-btns" data-t="btns"></span>
-            </div>
-            <div class="layer l-exp">
-              <div class="ex-head">
-                <svg class="ex-cube" aria-hidden="true"><use href="#i-cube"/></svg>
-                <button type="button" class="ex-tab on" data-tab="0">Início</button>
-                <button type="button" class="ex-tab" data-tab="1">IA</button>
-                <button type="button" class="ex-tab" data-tab="2">Copiados</button>
-                <button type="button" class="ex-close" aria-label="Fechar a Ilha"><svg><use href="#i-x"/></svg></button>
-              </div>
-              <div class="ex-body">
-                <div class="ex-pane on" data-pane="0">
-                  <div class="np">
-                    <span class="np-art" aria-hidden="true"></span>
-                    <div class="np-t"><b>Noite em Kyoto</b><em>Lo-fi para codar</em>
-                      <div class="np-bar"><i id="np-fill"></i></div>
-                    </div>
-                    <div class="np-ctl">
-                      <button type="button" aria-label="Anterior" data-np="prev"><svg><use href="#i-prev"/></svg></button>
-                      <button type="button" aria-label="Tocar ou pausar" data-np="play" class="np-play"><svg><use href="#i-pause"/></svg></button>
-                      <button type="button" aria-label="Próxima" data-np="next"><svg><use href="#i-next"/></svg></button>
-                    </div>
-                  </div>
-                  <div class="quick">
-                    <button type="button" data-q="term"><svg><use href="#i-term"/></svg>Terminal</button>
-                    <button type="button" data-q="game"><svg><use href="#i-pad"/></svg>Jogo</button>
-                    <button type="button" data-q="search"><svg><use href="#i-search"/></svg>Buscar</button>
-                  </div>
-                </div>
-                <div class="ex-pane" data-pane="1">
-                  <ul class="ses">
-                    <li><span class="spin sm"></span><b>Claude Code · orbit-api</b><em>Refatorando o módulo de autenticação</em><i class="chip hot">trabalhando</i></li>
-                    <li><svg><use href="#i-code"/></svg><b>Codex · game-jam</b><em>Adicionei o sistema de inventário</em><i class="chip">concluído</i></li>
-                    <li><svg><use href="#i-prompt"/></svg><b>Gemini CLI</b><em>No terminal</em><i class="chip">rodando</i></li>
-                  </ul>
-                </div>
-                <div class="ex-pane" data-pane="2">
-                  <ul class="clips">
-                    <li><code>git push origin feat/auth --force-with-lease</code><em>2 min</em></li>
-                    <li><span>Reunião movida para quinta, 15h. Levar o protótipo.</span><em>9 min</em></li>
-                    <li><code>docker compose up -d</code><em>31 min</em></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Home -->
-          <div class="home" id="home">
-            <div class="h-head">
-              <p class="h-hello"><span id="h-greet">Boa noite</span>, <span class="h-name" id="h-name" role="button" tabindex="0" title="Clique para pôr seu nome">você</span></p>
-              <p class="h-ask" id="h-ask">O que temos para hoje?</p>
-            </div>
-            <div class="h-tools"><span class="h-chip"><svg><use href="#i-note"/></svg>Personalizar</span><span class="h-chip">esc</span></div>
-            <div class="h-date">
-              <p class="cap">Hoje</p>
-              <p class="h-day" id="h-day">21 SEG.</p>
-              <p class="h-when"><span id="h-time">00:00</span><i></i><span id="h-month">dezembro de 2026</span></p>
-            </div>
-            <div class="h-stats">
-              <div class="st"><p><b data-count="3.1">3,1</b><small>mi</small></p><span>tokens de IA hoje</span></div>
-              <div class="st"><p><b data-count="3">3</b></p><span>agentes ativos</span></div>
-              <div class="st"><p><b data-count="12">12</b><small>d</small></p><span>sequência no GitHub</span></div>
-            </div>
-            <div class="h-widgets">
-              <div class="w w-weather"><svg><use href="#i-cloud"/></svg><b>24°</b><span><em>Nublado</em><small>São Paulo</small></span></div>
-              <div class="w w-world"><span><small>NOVA YORK</small><b data-tz="America/New_York">00:00</b></span><span><small>TÓQUIO</small><b data-tz="Asia/Tokyo">00:00</b></span></div>
-              <div class="w w-count"><b>12</b><span><em>dias</em><small>Lançamento</small></span></div>
-              <div class="w w-agent"><span class="w-ag-ic"><span class="spin sm"></span></span><span><em>Claude · orbit-api</em><small>trabalhando…</small></span></div>
-              <div class="w w-sys"><span><small data-sys="cpu">CPU 12%</small><i><b data-bar="cpu"></b></i><small data-sys="ram">RAM 58%</small><i><b data-bar="ram"></b></i></span></div>
-            </div>
-            <form class="h-input" id="h-form" autocomplete="off">
-              <label class="sr" for="h-q">Pergunte, abra um app ou digite um comando</label>
-              <input id="h-q" type="text" spellcheck="false" placeholder="Pergunte, abra um app ou digite > comando">
-              <span class="h-act" id="h-act"></span>
-              <button type="submit" class="h-send" aria-label="Enviar"><svg><use href="#i-arrow"/></svg></button>
-            </form>
-            <div class="h-bar" aria-hidden="true">
-              <i><svg><use href="#i-folder"/></svg></i><i><svg><use href="#i-code"/></svg></i><i><svg><use href="#i-term"/></svg></i><i><svg><use href="#i-pad"/></svg></i><i><svg><use href="#i-clock"/></svg></i>
-            </div>
-          </div>
-
-          <!-- Busca -->
-          <div class="search" id="search" aria-hidden="true">
-            <div class="s-box">
-              <svg class="s-ic"><use href="#i-search"/></svg>
-              <input id="s-q" type="text" spellcheck="false" placeholder="Buscar apps, arquivos ou perguntar" aria-label="Buscar">
-              <span class="s-kbd">esc</span>
-            </div>
-            <div class="s-body" id="s-body"></div>
-            <div class="s-foot" id="s-foot">↵ abrir      Ctrl+↵ continuar no terminal      esc fechar</div>
-          </div>
-
-          <!-- Dock -->
-          <nav class="dock" id="dock" aria-label="Dock">
-            <button type="button" class="di prisma" data-n="0" data-label="Prisma Hub" data-act="hub"><svg class="mk"><use href="#i-mark"/></svg></button>
-            <button type="button" class="di run" data-n="1" data-label="Explorador" data-act="open"><span class="tile"><svg><use href="#i-folder"/></svg></span></button>
-            <button type="button" class="di run" data-n="2" data-label="Navegador" data-act="open"><span class="tile"><svg><use href="#i-globe"/></svg></span></button>
-            <button type="button" class="di run" data-n="3" data-label="VS Code" data-act="open" data-app="code"><span class="tile"><svg><use href="#i-code"/></svg></span></button>
-            <button type="button" class="di run" data-n="4" data-label="Terminal" data-act="agents" data-app="term"><span class="tile"><svg><use href="#i-term"/></svg></span></button>
-            <button type="button" class="di" data-n="5" data-label="Modo jogo" data-act="game" data-app="steam"><span class="tile"><svg><use href="#i-pad"/></svg></span></button>
-            <button type="button" class="di" data-n="6" data-label="Chat" data-act="open" data-app="chat"><span class="tile"><svg><use href="#i-chat"/></svg></span></button>
-            <button type="button" class="di run" data-n="7" data-label="Música" data-act="music"><span class="tile"><svg><use href="#i-music"/></svg></span></button>
-            <button type="button" class="di" data-n="8" data-label="Cor de destaque" data-act="color"><span class="tile"><svg><use href="#i-gear"/></svg></span></button>
-            <span class="dsep" aria-hidden="true"></span>
-            <button type="button" class="di wide" data-n="9" data-label="Relógio" data-act="clock"><span class="tile tclock"><b id="dk-time">00:00</b><em id="dk-date">seg., 21 dez.</em></span></button>
-            <button type="button" class="di" data-n="10" data-label="Buscar" data-act="search"><span class="tile"><svg><use href="#i-search"/></svg></span></button>
-            <span class="dsep" aria-hidden="true"></span>
-            <button type="button" class="di" data-n="11" data-label="Lixeira" data-act="trash"><span class="tile"><svg><use href="#i-trash"/></svg></span></button>
-            <span class="dtip" id="dtip" aria-hidden="true"></span>
-          </nav>
-        </div>
-      </div>
-      <div class="screen-floor" aria-hidden="true"></div>
-      <ul class="tips" id="tips">
-        <li><kbd>/</kbd> abre a busca</li>
-        <li>Passe o mouse no Dock. Ele toca.</li>
-        <li>Clique na Ilha</li>
-        <li>Clique em “você” e ponha seu nome</li>
-        <li class="t-touch">Toque nos ícones do Dock e na Ilha. No computador tem mais.</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 01 Agentes -->
-  <section class="sec" id="agentes" aria-labelledby="ag-title">
+  <section class="hero" id="topo">
     <div class="wrap">
-      <header class="sec-head">
-        <p class="idx" data-reveal><span>01</span>Agentes de IA</p>
-        <h2 id="ag-title" data-split>Seus agentes trabalham. <span class="tone">A Ilha te avisa.</span></h2>
-        <p class="lede" data-reveal style="--d:.1s">Rode uma tarefa aqui embaixo. Quando o agente pedir permissão, responda na Ilha, sem trocar de janela.</p>
-      </header>
-
-      <div class="ag" data-reveal style="--d:.15s">
-        <div class="ag-tools" role="radiogroup" aria-label="Escolha a IA">
-          <button type="button" role="radio" aria-checked="true" data-tool="claude">Claude Code</button>
-          <button type="button" role="radio" aria-checked="false" data-tool="codex">Codex</button>
-          <button type="button" role="radio" aria-checked="false" data-tool="gemini">Gemini CLI</button>
-          <button type="button" role="radio" aria-checked="false" data-tool="copilot">Copilot CLI</button>
-          <button type="button" role="radio" aria-checked="false" data-tool="qwen">Qwen Code</button>
-          <button type="button" role="radio" aria-checked="false" data-tool="opencode">OpenCode</button>
-        </div>
-
-        <div class="ag-stage">
-          <div class="ag-top">
-            <div class="island ag-island" id="ag-island" data-mode="idle">
-              <div class="layer l-idle"><svg class="is-cube"><use href="#i-cube"/></svg></div>
-              <div class="layer l-agent">
-                <span class="spin" aria-hidden="true"></span>
-                <span class="ag-t"><b data-ag="name">Claude Code · orbit-api</b></span>
-                <em data-ag="detail">trabalhando…</em>
-              </div>
-              <div class="layer l-toast">
-                <span class="t-ic" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
-                <span class="t-tx"><b data-t="title"></b><em data-t="sub"></em></span>
-                <span class="t-btns" data-t="btns"></span>
-              </div>
-            </div>
-          </div>
-          <div class="term" aria-live="polite">
-            <div class="term-bar">
-              <span class="term-tab"><svg><use href="#i-term"/></svg>PowerShell</span>
-              <span class="term-tab dim">orbit-api</span>
-              <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            </div>
-            <div class="term-body" id="term"></div>
-          </div>
-          <div class="ag-run">
-            <button type="button" class="btn btn-primary" id="ag-go"><svg><use href="#i-play"/></svg><span>Rodar tarefa</span></button>
-            <p class="ag-note" id="ag-note">Claude Code e Codex mandam tarefas, permissões e conclusões para a Ilha.</p>
-          </div>
-        </div>
+      <h1>Prisma Shell</h1>
+      <p class="lede">Um shell para o Windows 10. Troca a barra de tarefas por um Dock, põe uma Ilha no topo da tela, abre a busca na tecla Windows e mostra o que seus agentes de IA estão fazendo.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/DnDev77/prisma-shell/releases/latest">Baixar para Windows <small>v1.1.0 · 11 MB</small></a>
+        <a class="btn btn-ghost" href="https://github.com/DnDev77/prisma-shell">Código no GitHub</a>
       </div>
+      <p class="meta">Grátis · Código aberto (MIT) · Windows 10 1809 ou mais novo, 64 bits · Desfaz tudo ao desinstalar</p>
+    </div>
+    <figure class="wrap shot hero-shot">
+      <img src="screens/home.webp" width="1600" height="900" fetchpriority="high" alt="Home do Prisma Shell em tela cheia: data, hora, tokens de IA do dia, widgets de clima, relógio mundial, contagem regressiva, agente e desempenho, e o campo de busca.">
+      <figcaption>Home. Aparece ao chegar na área de trabalho, com data, números do dia, widgets e um campo para perguntar ou abrir apps.</figcaption>
+    </figure>
+  </section>
 
-      <div class="facts" data-reveal>
-        <div><b>0</b><span>servidores do Prisma. A conversa fica entre você e a sua IA.</span></div>
-        <div><b>6</b><span>CLIs de IA reconhecidas: Claude Code, Codex, Gemini, Copilot, Qwen, OpenCode. E mais Cursor Agent e Aider.</span></div>
-        <div><b>1</b><span>clique para desligar a integração. Os arquivos originais ficam com backup.</span></div>
+  <section class="sec" id="dock">
+    <div class="wrap split">
+      <div class="copy">
+        <h2>Dock</h2>
+        <p>Fica no lugar da barra de tarefas. Apps fixados, janelas abertas e widgets no mesmo lugar.</p>
+        <ul>
+          <li>Ícones crescem sob o cursor. Dá para ocultar e mostrar ao encostar na borda.</li>
+          <li>Some sozinho quando um vídeo ou jogo está em tela cheia.</li>
+          <li>Widget de volume com mixer por app.</li>
+          <li>Clique com o botão direito para personalizar.</li>
+        </ul>
+      </div>
+      <figure class="shot">
+        <img src="screens/dock.webp" width="664" height="590" loading="lazy" alt="Ajustes do Dock: prévia do Dock com apps e widgets de relógio, música, volume e clima, seletor de cor e opções de ampliação, ocultar automaticamente e apps abertos.">
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="ilha">
+    <div class="wrap split rev">
+      <div class="copy">
+        <h2>Ilha</h2>
+        <p>Uma barra no topo da tela. Fica pequena e abre com um clique.</p>
+        <ul>
+          <li><b>Início:</b> o que está tocando, a data e atalhos para Modo Dev, Terminal e Jogo.</li>
+          <li><b>Copiados:</b> histórico do que você copiou, com itens fixados.</li>
+          <li><b>Comandos longos:</b> avisa quando um comando do PowerShell termina e quanto tempo levou.</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <figure class="shot"><img src="screens/island.webp" width="640" height="200" loading="lazy" alt="Ilha aberta na aba Início, com o player de música, a data e os botões Modo Dev, Terminal, Jogo e Hoje."></figure>
+        <figure class="shot"><img src="screens/island-clip.webp" width="640" height="200" loading="lazy" alt="Ilha na aba Copiados, com comandos e links copiados e dois itens fixados."></figure>
+        <figure class="shot"><img src="screens/island-command.webp" width="640" height="100" loading="lazy" alt="Aviso da Ilha: Build terminou em 1 min 34 s, npm run build."></figure>
       </div>
     </div>
   </section>
 
-  <!-- 02 Cor -->
-  <section class="sec sec-color" id="cor" aria-labelledby="cor-title">
-    <div class="wrap color">
-      <div class="cube-stage" id="cube-stage" role="button" aria-label="Cubo do Prisma. Arraste para girar, clique para trocar a cor.">
-        <div class="cube-float">
-          <div class="cube" id="cube">
-            <i class="cf top"></i><i class="cf left"></i><i class="cf front"></i><i class="cf right"></i><i class="cf back"></i><i class="cf bottom"></i>
-          </div>
-        </div>
-        <div class="cube-shadow" aria-hidden="true"></div>
-        <p class="cube-hint">Arraste para girar. Clique para trocar a cor.</p>
+  <section class="sec" id="busca">
+    <div class="wrap split">
+      <div class="copy">
+        <h2>Busca e IA</h2>
+        <p>A tecla Windows abre a busca no centro da tela. Alt+Espaço também.</p>
+        <ul>
+          <li>Acha apps, projetos, arquivos e configurações.</li>
+          <li>Faz contas e conversões.</li>
+          <li>Perguntas vão para a IA de terminal instalada no seu PC: Claude Code, Codex, Gemini CLI, Copilot CLI, Qwen Code ou Ollama. A resposta aparece ali mesmo.</li>
+          <li>Win+Shift+A pergunta sobre a janela em foco.</li>
+        </ul>
       </div>
-      <div class="color-copy">
-        <p class="idx" data-reveal><span>02</span>Cor de destaque</p>
-        <h2 id="cor-title" data-split>Uma cor. <span class="tone">A sua.</span></h2>
-        <p class="lede" data-reveal style="--d:.1s">O shell inteiro troca de cor junto: Dock, Ilha, busca, Home e até os papéis de parede, que são refeitos na cor nova. Escolha uma e veja esta página mudar.</p>
-        <div class="swatches" role="radiogroup" aria-label="Cor de destaque" id="swatches" data-reveal style="--d:.2s"></div>
-        <div class="hexrow" data-reveal style="--d:.25s">
-          <label class="hexin"><span>#</span><input id="hex" maxlength="7" spellcheck="false" value="7C4DFF" aria-label="Cor em hexadecimal"></label>
-          <button type="button" class="btn btn-ghost" id="dice"><svg><use href="#i-dice"/></svg><span>Surpresa</span></button>
-        </div>
-        <dl class="ramp" data-reveal style="--d:.3s">
-          <div><dt>Acento</dt><dd><i style="background:var(--accent)"></i><code data-hex="accent">#7C4DFF</code></dd></div>
-          <div><dt>Claro</dt><dd><i style="background:var(--accent-light)"></i><code data-hex="light">#9D6BFF</code></dd></div>
-          <div><dt>Suave</dt><dd><i style="background:var(--accent-soft)"></i><code data-hex="soft">#B69CFF</code></dd></div>
-        </dl>
+      <figure class="shot">
+        <img src="screens/search-answer.webp" width="720" height="416" loading="lazy" alt="Busca mostrando a resposta do Claude a uma dúvida de código, com passos numerados e um bloco de código.">
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="agentes">
+    <div class="wrap split rev">
+      <div class="copy">
+        <h2>Agentes de IA</h2>
+        <p>A Ilha mostra o que o Claude Code e o Codex estão fazendo e quanto você já usou de cada um.</p>
+        <ul>
+          <li>Pedidos de permissão chegam na Ilha, com Permitir e Negar.</li>
+          <li>Gemini CLI, Copilot CLI, Qwen Code, OpenCode, Cursor Agent e Aider aparecem quando estão rodando.</li>
+          <li>Nada passa por servidor do Prisma. Não existe servidor do Prisma.</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <figure class="shot"><img src="screens/island-ai.webp" width="640" height="200" loading="lazy" alt="Ilha na aba IA com sessões do Claude Code, Codex e Gemini CLI e o consumo de cada um."></figure>
+        <figure class="shot"><img src="screens/island-permission.webp" width="640" height="100" loading="lazy" alt="Pedido de permissão na Ilha: Claude quer usar Bash, com os botões Terminal, Negar e Permitir."></figure>
       </div>
     </div>
   </section>
 
-  <!-- 03 Widgets -->
-  <section class="sec" id="widgets" aria-labelledby="wg-title">
+  <section class="sec" id="atalhos">
     <div class="wrap">
-      <header class="sec-head">
-        <p class="idx" data-reveal><span>03</span>Widgets</p>
-        <h2 id="wg-title" data-split>Widgets que trabalham. <span class="tone">Monte o seu Dock.</span></h2>
-        <p class="lede" data-reveal style="--d:.1s">Dezessete widgets, no Dock, na Home ou nos dois. Estes aqui funcionam: toque no + para levar um deles para o Dock lá embaixo.</p>
-      </header>
-      <div class="wg-grid" id="wg-grid">
-        <article class="wg wg-2" data-w="clock" data-reveal>
-          <header><svg><use href="#i-clock"/></svg>Relógio<button type="button" class="wg-add" aria-label="Pôr Relógio no Dock"><svg><use href="#i-plus"/></svg></button></header>
-          <p class="wg-big" id="wg-clock">00:00<small>:00</small></p>
-          <p class="wg-sub" id="wg-date">segunda-feira, 21 de dezembro</p>
-        </article>
-        <article class="wg" data-w="world" data-reveal style="--d:.05s">
-          <header><svg><use href="#i-globe"/></svg>Relógio mundial<button type="button" class="wg-add" aria-label="Pôr Relógio mundial no Dock"><svg><use href="#i-plus"/></svg></button></header>
-          <ul class="wg-world">
-            <li><span>Lisboa</span><b data-tz="Europe/Lisbon">00:00</b></li>
-            <li><span>Nova York</span><b data-tz="America/New_York">00:00</b></li>
-            <li><span>Tóquio</span><b data-tz="Asia/Tokyo">00:00</b></li>
-          </ul>
-        </article>
-        <article class="wg" data-w="weather" data-reveal style="--d:.1s">
-          <header><svg><use href="#i-cloud"/></svg>Clima<button type="button" class="wg-add" aria-label="Pôr Clima no Dock"><svg><use href="#i-plus"/></svg></button></header>
-          <p class="wg-big">24°<small> São Paulo</small></p>
-          <div class="wg-days"><span><i style="--h:.7"></i>seg</span><span><i style="--h:.85"></i>ter</span><span><i style="--h:.6"></i>qua</span><span><i style="--h:.5"></i>qui</span><span><i style="--h:.75"></i>sex</span></div>
-        </article>
-        <article class="wg" data-w="timer" data-reveal style="--d:.05s">
-          <header><svg><use href="#i-timer"/></svg>Timer de foco<button type="button" class="wg-add" aria-label="Pôr Timer no Dock"><svg><use href="#i-plus"/></svg></button></header>
-          <div class="wg-timer">
-            <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle class="ring-v" id="ring" cx="50" cy="50" r="44"/></svg>
-            <button type="button" class="timer-btn" id="timer-btn" aria-label="Iniciar o timer"><b id="timer">25:00</b><em id="timer-st">toque para focar</em></button>
-          </div>
-        </article>
-        <article class="wg" data-w="count" data-reveal style="--d:.1s">
-          <header><svg><use href="#i-flag"/></svg>Contagem regressiva<button type="button" class="wg-add" aria-label="Pôr Contagem no Dock"><svg><use href="#i-plus"/></svg></button></header>
-          <p class="wg-big" id="cd-days">0<small> dias</small></p>
-          <p class="wg-sub"><span id="cd-rest">00:00:00</span> até o ano novo</p>
-        </article>
-        <article class="wg" data-w="system" data-reveal style="--d:.15s">
-          <header><svg><use href="#i-cpu"/></svg>Desempenho<button type="button" class="wg-add" aria-label="Pôr Desempenho no Dock"><svg><use href="#i-plus"/></svg></button></header>
-          <div class="wg-meter"><span>CPU</span><i><b data-bar="cpu"></b></i><em data-sys="cpu2">12%</em></div>
-          <div class="wg-meter"><span>RAM</span><i><b data-bar="ram"></b></i><em data-sys="ram2">58%</em></div>
-          <div class="wg-meter"><span>GPU</span><i><b data-bar="gpu"></b></i><em data-sys="gpu2">8%</em></div>
-        </article>
-        <article class="wg" data-w="disk" data-reveal style="--d:.2s">
-          <header><svg><use href="#i-disk"/></svg>Disco<button type="button" class="wg-add" aria-label="Pôr Disco no Dock"><svg><use href="#i-plus"/></svg></button></header>
-          <div class="wg-meter"><span>C:</span><i><b style="width:72%"></b></i><em>72%</em></div>
-          <div class="wg-meter"><span>D:</span><i><b style="width:41%"></b></i><em>41%</em></div>
-          <p class="wg-sub">268 GB livres de 1,5 TB</p>
-        </article>
-        <article class="wg wg-2" data-w="network" data-reveal>
-          <header><svg><use href="#i-net"/></svg>Rede<button type="button" class="wg-add" aria-label="Pôr Rede no Dock"><svg><use href="#i-plus"/></svg></button></header>
-          <div class="wg-net"><p><b id="net-down">0,0</b><small>MB/s</small><em>download</em></p><p><b id="net-up">0</b><small>KB/s</small><em>upload</em></p></div>
-          <svg class="spark" id="spark" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path class="spark-a" d=""/><path class="spark-l" d=""/></svg>
-        </article>
-        <article class="wg" data-w="git" data-reveal style="--d:.05s">
-          <header><svg><use href="#i-branch"/></svg>Git do projeto<button type="button" class="wg-add" aria-label="Pôr Git no Dock"><svg><use href="#i-plus"/></svg></button></header>
-          <p class="wg-mid">orbit-api <span class="tone">· main</span></p>
-          <ul class="wg-files"><li><i>M</i>src/auth/session.ts</li><li><i>A</i>src/auth/session.test.ts</li><li><i>M</i>package.json</li></ul>
-        </article>
-        <article class="wg" data-w="media" data-reveal style="--d:.1s">
-          <header><svg><use href="#i-music"/></svg>Mídia<button type="button" class="wg-add" aria-label="Pôr Mídia no Dock"><svg><use href="#i-plus"/></svg></button></header>
-          <div class="wg-media"><span class="np-art" aria-hidden="true"></span><p><b data-media="t">Noite em Kyoto</b><em data-media="a">Lo-fi para codar</em></p></div>
-          <div class="wg-mctl">
-            <button type="button" data-mw="prev" aria-label="Anterior"><svg><use href="#i-prev"/></svg></button>
-            <button type="button" data-mw="play" class="np-play" aria-label="Tocar ou pausar"><svg><use href="#i-pause"/></svg></button>
-            <button type="button" data-mw="next" aria-label="Próxima"><svg><use href="#i-next"/></svg></button>
-          </div>
-        </article>
-        <article class="wg wg-2" data-w="agents" data-reveal>
-          <header><svg><use href="#i-prompt"/></svg>Agentes de IA<button type="button" class="wg-add" aria-label="Pôr Agentes no Dock"><svg><use href="#i-plus"/></svg></button></header>
-          <div class="wg-usage">
-            <div><p>Claude Code</p><b>2,5 mi</b><em>tokens hoje</em></div>
-            <div><p>Codex</p><b>37%</b><em>do limite de 5 h</em></div>
-            <div class="wg-week" aria-hidden="true"><i style="--h:.3"></i><i style="--h:.8"></i><i style="--h:.25"></i><i style="--h:.05"></i><i style="--h:1"></i><i style="--h:.7"></i><i style="--h:.62" class="now"></i></div>
-          </div>
-        </article>
-        <article class="wg wg-2" data-w="note" data-reveal style="--d:.05s">
-          <header><svg><use href="#i-note"/></svg>Nota rápida<button type="button" class="wg-add" aria-label="Pôr Nota no Dock"><svg><use href="#i-plus"/></svg></button></header>
-          <label class="sr" for="note">Nota rápida</label>
-          <textarea id="note" spellcheck="false" placeholder="Escreva aqui. Fica salvo neste navegador."></textarea>
-        </article>
-      </div>
-
-      <div class="mydock-wrap">
-        <div class="mydock" id="mydock" aria-live="polite">
-          <span class="md-i"><svg class="mk"><use href="#i-mark"/></svg></span>
-          <span class="md-i"><svg><use href="#i-folder"/></svg></span>
-          <span class="md-i"><svg><use href="#i-code"/></svg></span>
-          <span class="md-i"><svg><use href="#i-term"/></svg></span>
-          <span class="md-sep"></span>
-          <span class="md-slot" id="md-slot"></span>
-          <span class="md-count" id="md-count">Toque no + de um widget</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 Jogo -->
-  <section class="sec sec-game" id="jogo" aria-labelledby="jogo-title">
-    <div class="speed" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="wrap game">
-      <div>
-        <p class="idx" data-reveal><span>04</span>Modo jogo</p>
-        <h2 id="jogo-title" data-split>Hora de jogar? <span class="tone">Tudo sai da frente.</span></h2>
-        <p class="lede" data-reveal style="--d:.1s">Dock, Ilha e avisos somem. Um painel discreto mostra FPS, GPU, CPU e memória. Aperte e veja.</p>
-        <button type="button" class="btn btn-primary btn-lg" id="game-btn" data-reveal style="--d:.2s"><svg><use href="#i-pad"/></svg><span>Ativar modo jogo<small>Esc para sair</small></span></button>
-      </div>
-      <dl class="rows" data-reveal style="--d:.15s">
-        <div><dt>Modo de jogo do Windows</dt><dd>ligado</dd></div>
-        <div><dt>GPU com agendamento por hardware</dt><dd>ligado</dd></div>
-        <div><dt>Gravação em segundo plano</dt><dd>desligada</dd></div>
-        <div><dt>Aceleração do mouse</dt><dd>desligada</dd></div>
-        <div><dt>Plano de energia</dt><dd>desempenho máximo</dd></div>
+      <h2>Atalhos</h2>
+      <p class="intro">Alt+Tab abre uma visão geral com miniaturas ao vivo das janelas. Digite para filtrar.</p>
+      <dl class="keys">
+        <div><dt><kbd>Win</kbd></dt><dd>Abre a busca</dd></div>
+        <div><dt><kbd>Alt</kbd> <kbd>Espaço</kbd></dt><dd>Abre a busca</dd></div>
+        <div><dt><kbd>Win</kbd> <kbd>Shift</kbd> <kbd>A</kbd></dt><dd>Pergunta à IA sobre a janela em foco</dd></div>
+        <div><dt><kbd>Alt</kbd> <kbd>Tab</kbd></dt><dd>Visão geral das janelas. Solte o Alt para trocar</dd></div>
+        <div><dt><kbd>Win</kbd> <kbd>Tab</kbd></dt><dd>Mesma visão, fica aberta</dd></div>
+        <div><dt><kbd>Ctrl</kbd> <kbd>W</kbd></dt><dd>Na visão geral, fecha a janela selecionada</dd></div>
+        <div><dt><kbd>Ctrl</kbd> <kbd>Esc</kbd></dt><dd>Abre o Iniciar original do Windows</dd></div>
       </dl>
     </div>
   </section>
 
-  <!-- 05 Instalar -->
-  <section class="sec" id="instalar" aria-labelledby="inst-title">
+  <section class="sec" id="widgets">
     <div class="wrap">
-      <header class="sec-head">
-        <p class="idx" data-reveal><span>05</span>Instalar</p>
-        <h2 id="inst-title" data-split>Instala em um clique. <span class="tone">Desfaz tudo ao sair.</span></h2>
-        <p class="lede" data-reveal style="--d:.1s">Antes de mudar qualquer ajuste, o instalador anota o valor anterior. Ao desinstalar, devolve cada um, na ordem inversa. Escolha os pacotes e veja o comando para conferir tudo antes, sem mudar nada.</p>
-      </header>
-      <div class="inst">
-        <div class="pk" id="pk" data-reveal>
-          <div class="pk-head"><span>Pacotes</span><b id="pk-n">5</b></div>
-          <div class="pk-row always"><span><b>Prisma Shell</b><em>Dock, busca, Ilha, Home, widgets e Hub</em></span><i class="pk-tag">sempre</i></div>
-          <button type="button" class="pk-row" role="switch" aria-checked="true" data-g="visual"><span><b>Visual</b><em>Tema escuro, wallpaper e tela de bloqueio</em></span><i class="sw-t"></i></button>
-          <button type="button" class="pk-row" role="switch" aria-checked="true" data-g="dev"><span><b>Dev</b><em>Extensões visíveis, caminhos longos, modo desenvolvedor</em></span><i class="sw-t"></i></button>
-          <button type="button" class="pk-row" role="switch" aria-checked="true" data-g="games"><span><b>Jogos</b><em>Modo de jogo, GPU agendada, mouse sem aceleração</em></span><i class="sw-t"></i></button>
-          <button type="button" class="pk-row" role="switch" aria-checked="true" data-g="privacy"><span><b>Privacidade e leveza</b><em>Sem telemetria, sem anúncios, menos serviços</em></span><i class="sw-t"></i></button>
-          <button type="button" class="pk-row" role="switch" aria-checked="false" data-g="debloat"><span><b>Remover apps</b><em>Candy Crush, Notícias e outros. Não volta ao desinstalar</em></span><i class="sw-t"></i></button>
+      <h2>Widgets</h2>
+      <p class="intro">Ficam no Dock, na Home ou nos dois. Relógio, semana, clima, relógio mundial, contagem regressiva, lembretes, timer de foco, agentes de IA, GitHub, Git do projeto, tocando agora, volume, servidores locais, desempenho, rede, disco, bateria e nota rápida.</p>
+      <figure class="shot"><img src="screens/widgets.webp" width="1260" height="136" loading="lazy" alt="Widgets do Dock lado a lado: relógio, semana, clima, relógio mundial, contagem regressiva, lembretes, timer, agente, GitHub, Git, música, volume, servidores locais e desempenho."></figure>
+      <div class="split">
+        <div class="copy">
+          <h3>Personalizar</h3>
+          <ul>
+            <li>Escolha widgets, apps e pastas numa janela só.</li>
+            <li>A barra "Espaço no Dock" mostra quanto ainda cabe.</li>
+            <li>A Home tem o próprio botão Personalizar.</li>
+          </ul>
+          <h3>Notificações</h3>
+          <p>Avisos dos apps aparecem no mesmo vidro da busca.</p>
+          <figure class="shot small"><img src="screens/notice.webp" width="396" height="75" loading="lazy" alt="Notificação do Discord no estilo do Prisma."></figure>
         </div>
-        <div class="inst-side">
-          <ol class="steps" data-reveal style="--d:.1s">
-            <li><b>01</b><span>Baixe o <code>Prisma Shell Setup.exe</code> nas Releases.</span></li>
-            <li><b>02</b><span>Abra. Se o SmartScreen avisar, clique em Mais informações e Executar assim mesmo.</span></li>
-            <li><b>03</b><span>Escolha os pacotes e clique em Instalar. O Windows pede permissão uma vez.</span></li>
+        <figure class="shot"><img src="screens/customize.webp" width="1080" height="660" loading="lazy" alt="Janela Personalizar com a grade de widgets: relógio, semana, clima, relógio mundial, lembretes, timer, agentes de IA, GitHub, Git, tocando agora, volume e outros."></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="cor">
+    <div class="wrap split rev">
+      <div class="copy">
+        <h2>Cor e papel de parede</h2>
+        <ul>
+          <li>Uma cor de destaque para o shell inteiro: violeta, azul, ciano, verde, âmbar, laranja, rosa, grafite ou qualquer hexadecimal.</li>
+          <li>Os papéis de parede do Prisma são refeitos na cor escolhida.</li>
+          <li>Papel de parede pode ser imagem ou vídeo em loop. O vídeo pausa quando um app maximizado ou um jogo cobre a tela.</li>
+        </ul>
+      </div>
+      <figure class="shot"><img src="screens/home-teal.webp" width="1600" height="900" loading="lazy" alt="A mesma Home com a cor de destaque verde-azulada (14B8A6) no lugar do violeta."><figcaption>A Home com a cor #14B8A6.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec" id="jogo">
+    <div class="wrap split">
+      <div class="copy">
+        <h2>Modo Dev e Modo jogo</h2>
+        <h3>Modo Dev</h3>
+        <p>Abre VS Code, terminal e navegador no projeto atual e arruma as janelas lado a lado. Usa o que já estiver aberto.</p>
+        <h3>Modo jogo</h3>
+        <ul>
+          <li>Minimiza as janelas de trabalho sem fechar nada. Sessões do Claude Code continuam rodando.</li>
+          <li>Silencia avisos e sons e troca o papel de parede de vídeo por um estático.</li>
+          <li>Um painel pequeno mostra GPU, CPU, RAM e VRAM.</li>
+        </ul>
+      </div>
+      <figure class="shot"><img src="screens/gamehud.webp" width="560" height="80" loading="lazy" alt="Painel do modo jogo com tempo de sessão, GPU 87%, CPU 41%, RAM 9,1 GB e VRAM 5,2 GB."></figure>
+    </div>
+  </section>
+
+  <section class="sec" id="hub">
+    <div class="wrap split rev">
+      <div class="copy">
+        <h2>Prisma Hub</h2>
+        <p>Instala ferramentas de dev e de jogos pelo winget, direto das fontes oficiais.</p>
+        <ul>
+          <li>Git, VS Code, Windows Terminal, Node.js, Python, .NET, Docker.</li>
+          <li>Runtimes de jogos (Visual C++, DirectX), Steam e Discord.</li>
+        </ul>
+      </div>
+      <figure class="shot"><img src="screens/hub.webp" width="940" height="640" loading="lazy" alt="Prisma Hub com pacotes para escolher: essenciais de dev, runtimes de jogos, Web e JavaScript, Python, C# e .NET, C++."></figure>
+    </div>
+  </section>
+
+  <section class="sec" id="instalar">
+    <div class="wrap">
+      <h2>Instalação</h2>
+      <div class="split">
+        <div class="copy">
+          <ol class="steps">
+            <li>Baixe o <code>Prisma Shell Setup.exe</code> nas <a href="https://github.com/DnDev77/prisma-shell/releases/latest">Releases</a>.</li>
+            <li>Abra. Se o SmartScreen avisar, clique em Mais informações e Executar assim mesmo. O EXE ainda não é assinado.</li>
+            <li>Escolha os pacotes e clique em Instalar. O Windows pede permissão de administrador uma vez.</li>
           </ol>
-          <div class="cmd" data-reveal style="--d:.15s">
-            <p class="cap">Ver o plano sem mudar nada</p>
-            <div class="cmd-line"><code id="cmd"></code><button type="button" class="cmd-copy" id="cmd-copy"><svg><use href="#i-copy"/></svg><span>Copiar</span></button></div>
-          </div>
-          <a class="btn btn-primary btn-lg btn-wide" data-reveal style="--d:.2s" href="https://github.com/DnDev77/prisma-shell/releases/latest" data-magnet>
-            <svg><use href="#i-download"/></svg><span>Baixar o Prisma Shell<small>Windows 10 1809 ou mais novo, 64 bits, .NET 4.8</small></span>
-          </a>
+          <h3>Pacotes</h3>
+          <dl class="pk">
+            <div><dt>Prisma Shell</dt><dd>Dock, busca, Ilha, Home, widgets e Hub. Sempre instalado.</dd></div>
+            <div><dt>Visual</dt><dd>Tema escuro, cor de destaque, papel de parede e tela de bloqueio.</dd></div>
+            <div><dt>Dev</dt><dd>Extensões e arquivos ocultos visíveis, caminhos longos, modo desenvolvedor.</dd></div>
+            <div><dt>Jogos</dt><dd>Modo de jogo, GPU agendada por hardware, sem gravação em segundo plano, mouse sem aceleração.</dd></div>
+            <div><dt>Privacidade</dt><dd>Sem telemetria, sem anúncios no Iniciar, sem Bing na busca.</dd></div>
+            <div><dt>Remover apps</dt><dd>Tira apps pré-instalados. Desligado por padrão e não volta ao desinstalar.</dd></div>
+          </dl>
         </div>
+        <figure class="shot"><img src="screens/setup-picker.webp" width="940" height="680" loading="lazy" alt="Instalador com os pacotes Prisma Shell, Visual, Dev, Jogos, Privacidade e leveza e Remover apps."></figure>
       </div>
+      <h3>Desinstalar</h3>
+      <p>Em Configurações, Aplicativos, Prisma Shell, Desinstalar. O instalador anota o valor anterior de cada ajuste e o desinstalador devolve tudo, na ordem inversa. Para ver o que seria alterado sem mudar nada:</p>
+      <div class="cmd"><code id="cmd">"Prisma Shell Setup.exe" --dry-run --headless --groups visual,dev,games,privacy --out plano.txt</code><button type="button" id="copy" hidden>Copiar</button></div>
     </div>
   </section>
 
-  <!-- 06 Capturas -->
-  <section class="sec sec-shots" id="capturas" aria-labelledby="cap-title">
+  <section class="sec" id="faq">
     <div class="wrap">
-      <header class="sec-head row">
-        <div>
-          <p class="idx" data-reveal><span>06</span>Capturas reais</p>
-          <h2 id="cap-title" data-split>Sem maquete. <span class="tone">É isso que roda.</span></h2>
-        </div>
-        <div class="shots-nav" data-reveal>
-          <button type="button" class="round" id="sh-prev" aria-label="Anterior"><svg><use href="#i-left"/></svg></button>
-          <button type="button" class="round" id="sh-next" aria-label="Próxima"><svg><use href="#i-right"/></svg></button>
-        </div>
-      </header>
-    </div>
-    <div class="shots" id="shots" tabindex="0" aria-label="Capturas do Prisma Shell">
-      <figure><img src="screens/home.jpg" width="1600" height="900" loading="lazy" alt="A Home em tela cheia com a data, os números do dia, widgets e a busca."><figcaption><b>Home</b>Tela cheia, com os widgets que você escolher.</figcaption></figure>
-      <figure><img src="screens/search-answer.jpg" width="800" height="600" loading="lazy" alt="A busca respondendo uma dúvida de código com Markdown."><figcaption><b>Busca</b>A resposta da sua IA, ali mesmo.</figcaption></figure>
-      <figure><img src="screens/customize-settings.jpg" width="1152" height="732" loading="lazy" alt="Os ajustes com o seletor de cor de destaque."><figcaption><b>Ajustes</b>Cor de destaque e o Dock.</figcaption></figure>
-      <figure><img src="screens/customize-ai.jpg" width="1152" height="732" loading="lazy" alt="Os ajustes de IA com o seletor de assistente."><figcaption><b>Assistente</b>Claude, Codex, Gemini, Copilot, Qwen ou Ollama.</figcaption></figure>
-      <figure><img src="screens/hub.jpg" width="980" height="680" loading="lazy" alt="O Prisma Hub com pacotes de dev e de jogos."><figcaption><b>Prisma Hub</b>Ferramentas de dev e de jogos pelo winget.</figcaption></figure>
-      <figure><img src="screens/setup-picker.jpg" width="980" height="720" loading="lazy" alt="O instalador com os pacotes para escolher."><figcaption><b>Instalador</b>Escolha os pacotes. Desfaz tudo ao sair.</figcaption></figure>
-    </div>
-    <p class="wrap shots-note">Capturas feitas pelo próprio shell com dados de exemplo.</p>
-  </section>
-
-  <!-- 07 Código -->
-  <section class="sec" id="codigo" aria-labelledby="cod-title">
-    <div class="wrap code">
-      <div>
-        <p class="idx" data-reveal><span>07</span>Código aberto</p>
-        <h2 id="cod-title" data-split>Sem servidor. <span class="tone">Sem segredo.</span></h2>
-        <p class="lede" data-reveal style="--d:.1s">C# e WPF, compilado com o próprio .NET 4.8 do Windows. Não precisa de Visual Studio nem de SDK. Licença MIT.</p>
-        <div class="actions" data-reveal style="--d:.15s">
-          <a class="btn btn-ghost" href="https://github.com/DnDev77/prisma-shell"><svg><use href="#i-github"/></svg><span>Ver o código</span></a>
-          <a class="btn btn-ghost" href="https://github.com/DnDev77/prisma-shell/issues"><svg><use href="#i-chat"/></svg><span>Sugerir ou reportar</span></a>
-        </div>
-      </div>
-      <pre class="codeblock" data-reveal style="--d:.1s"><code><span class="c"># compila o shell, o agente e o instalador</span>
-build.cmd
-
-<span class="c"># testa sem trocar a barra do Windows</span>
-out\PrismaShell.exe --preview
-out\PrismaShell.exe --exit
-
-<span class="c"># desenha as telas em PNG, com dados de exemplo</span>
-out\PrismaShell.exe --render-ui ui</code></pre>
+      <h2>Requisitos e perguntas</h2>
+      <dl class="faq">
+        <div><dt>O que preciso?</dt><dd>Windows 10 versão 1809 ou mais novo, 64 bits, com .NET Framework 4.8, que já vem pelo Windows Update. No Windows 11 funciona, mas ainda é experimental.</dd></div>
+        <div><dt>Preciso ter alguma IA instalada?</dt><dd>Não. A busca e a Ilha funcionam sem IA. Sem uma CLI de IA no PC, as perguntas abrem no ChatGPT, no Claude ou no Perplexity.</dd></div>
+        <div><dt>O que muda nos meus arquivos de IA?</dt><dd>Para a Ilha acompanhar os agentes, o Prisma adiciona ganchos no <code>~/.claude/settings.json</code> e no <code>~/.codex/config.toml</code>, e uma linha no perfil do PowerShell. Dá para desligar em Personalizar, Ajustes. Tudo sai ao desinstalar. As outras CLIs só são detectadas pelo processo.</dd></div>
+        <div><dt>Manda algum dado para fora?</dt><dd>Não há servidor do Prisma. As perguntas vão para a CLI que você escolheu, com a sua conta. O widget Clima manda só o nome da cidade para o Open-Meteo.</dd></div>
+        <div><dt>Quanto custa?</dt><dd>Nada. O código está no GitHub sob a licença MIT. Compila com o .NET 4.8 do próprio Windows, sem Visual Studio.</dd></div>
+      </dl>
     </div>
   </section>
 
-  <section class="final" aria-labelledby="fim-title">
+  <section class="final">
     <div class="wrap">
-      <svg class="final-mark" aria-hidden="true"><use href="#i-mark"/></svg>
-      <h2 id="fim-title" data-split>Teste hoje. <span class="tone">Desfaça quando quiser.</span></h2>
-      <a class="btn btn-primary btn-lg" href="https://github.com/DnDev77/prisma-shell/releases/latest" data-magnet><svg><use href="#i-download"/></svg><span>Baixar o Prisma Shell<small>v1.1.0 · grátis</small></span></a>
+      <a class="btn btn-primary" href="https://github.com/DnDev77/prisma-shell/releases/latest">Baixar o Prisma Shell <small>v1.1.0 · grátis</small></a>
+      <a class="btn btn-ghost" href="https://github.com/DnDev77/prisma-shell/issues">Sugerir ou reportar um problema</a>
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-row">
-    <p><svg aria-hidden="true"><use href="#i-mark"/></svg>Prisma Shell · MIT · <a href="https://github.com/DnDev77">DnDev77</a></p>
-    <p>Fonte Inter sob a SIL Open Font License. Windows é marca da Microsoft; o Prisma Shell não tem ligação com a Microsoft nem com os criadores das IAs citadas.</p>
+  <div class="wrap">
+    <p>Prisma Shell · MIT · <a href="https://github.com/DnDev77">DnDev77</a>. Capturas feitas pelo próprio shell (<code>--render-ui</code>) com dados de exemplo.</p>
+    <p>Fonte Inter sob a SIL Open Font License. Windows é marca da Microsoft. O Prisma Shell não tem ligação com a Microsoft nem com os criadores das IAs citadas.</p>
   </div>
 </footer>
-
-<div class="hud" id="hud" aria-live="off" aria-hidden="true">
-  <span><b id="hud-fps">144</b> FPS</span><i></i><span>GPU <b id="hud-gpu">61%</b> <em id="hud-temp">64°</em></span><i></i><span>CPU <b id="hud-cpu">38%</b></span><i></i><span>RAM <b id="hud-ram">9,8 GB</b></span>
-  <button type="button" id="hud-exit">Sair <kbd>Esc</kbd></button>
-</div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
